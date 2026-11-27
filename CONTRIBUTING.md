@@ -22,13 +22,14 @@ LLM-generated contributions are permitted under the following rules:
 
 1. You must disclose _which model_ you used.
     - Contributions that do not disclose AI usage will be closed without review
-    - In an issue, you might include a short sentence like "Generated with `claude-opus-5`".
+    - In an issue, you might include a short sentence like "Assisted by `claude-opus-5`".
     - For PRs, a `Co-Authored-By` with the model information is sufficient (and will be added to the squash commit if you don't include it). Always include the model ID, like `claude-opus-5` or `gpt-5.6-sol`.
 2. You, the human, are responsible for what the LLM outputs.
-3. Often times, LLM-generated contributions include exceedingly long descriptions and such that do not add value. While including details and context is important, a 2000 word issue or PR description is probably not needed.
+3. Agent-driven contributions, especially bulk ones are not allowed. Maintainers can already use LLMs, acting as a proxy is worse than us using the tools ourselves. While using LLMs to assist with contributions is fine (and may be beneficial), the idea here is that a human is the one drafting a PR and clicking create.
+    - In general, a LLM-generated issue or PR description is strongly discouraged. Maintainers want to talk with a human, not an agent (note the part about being a proxy above)
+4. Often times, LLM-generated contributions include exceedingly long descriptions and such that do not add value. While including details and context is important, a 2000 word issue or PR description is probably not needed.
     1. LLMs may include information like "all tests passing", "format clean", etc. This is completely useless since PRs run through CI/CD workflows that check that stuff. Do not include this kind of information in your PR.
     2. In issues, LLMs may over-explain things like the minimal reproduction. Please don't include this since it doesn't help maintainers.
-4. Agent-driven contributions, especially bulk ones are not allowed. Maintainers can already use LLMs, acting as a proxy is worse than us using the tools ourselves.
 5. In PRs, avoid massive rewrites and rebases when making additional changes. For example, if a maintainer asks for a small change there is no reason to rebase the whole PR.
 
 In general: use common sense and respect maintainers' time.
@@ -64,6 +65,22 @@ The [Naming Things in Code](https://youtu.be/-J3wNP6u5YU) video covers everythin
 - When a comment is required, write one short sentence describing behavior.
 - **Never** include history, rationale, or examples.
 - Don't add interface-level JSDoc that just restates the interface name.
+
+#### Commits
+
+ZenFS doesn't use conventional commits because commits sometimes aren't as clean and tidy as a structured subject system would indicate. In general the following guidelines should help you write better commit messages:
+
+- Use past tense without a subject ("Fixed ...", "Added ...", "Renamed ...")
+- For behavior/contract changes, you may want to write the code as the subject (e.g. "`umount` is now async")
+- Keep lines reasonably short
+- Fixes should describe what was wrong. For example:
+    - "Fixed `existsSync` throwing for invalid paths instead of returning false"
+    - "Fixed `umount` not calling `fs.sync`"
+- Identifiers go in backticks
+- Prefer public facing APIs not file names (unless it only affects a file, e.g. renames)
+- Prefer one changes per commit, unless multiple changes must be made at the same time
+- When a commit has multiple changes, put each on its own line with no blank lines between them. Put the largest/main change first and side fixes after it.
+- Put an extra detail, list or link for a line on a tab-indented line below it.
 
 ## NPM vs 3rd party package managers
 
